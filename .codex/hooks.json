@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/bin/python .repo-safety/scripts/agent_hook_runner.py --profile sensitive-preflight",
+            "commandWindows": ".venv\\Scripts\\python.exe .repo-safety\\scripts\\agent_hook_runner.py --profile sensitive-preflight",
+            "statusMessage": "Running repo safety preflight"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__github__.*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/bin/python .repo-safety/scripts/agent_hook_runner.py --profile mcp-invocation-audit",
+            "commandWindows": ".venv\\Scripts\\python.exe .repo-safety\\scripts\\agent_hook_runner.py --profile mcp-invocation-audit",
+            "statusMessage": "Auditing MCP tool invocation"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__gitlab__.*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".venv/bin/python .repo-safety/scripts/agent_hook_runner.py --profile mcp-invocation-audit",
+            "commandWindows": ".venv\\Scripts\\python.exe .repo-safety\\scripts\\agent_hook_runner.py --profile mcp-invocation-audit",
+            "statusMessage": "Auditing MCP tool invocation"
+          }
+        ]
+      }
+    ]
+  }
+}

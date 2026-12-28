@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.repo-safety/logs/
+
+.venv*/
+temporary/
+__pycache__/
+*.py[cod]
+.pytest_cache/

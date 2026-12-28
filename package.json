@@ -1,0 +1,39 @@
+{
+  "name": "mailhub-mcp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Локальный MCP сервер для нескольких почтовых аккаунтов по IMAP/SMTP",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "safety:scan": ".venv/bin/python -m ai_repo_safety scan --target .",
+    "safety:doctor": ".venv/bin/python -m ai_repo_safety doctor"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "dotenv": "16.6.1",
+    "imapflow": "2.12.1",
+    "mailparser": "3.15.15",
+    "nodemailer": "10.6.0",
+    "sanitize-html": "2.18.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/mailparser": "3.4.6",
+    "@types/node": "24.10.0",
+    "@types/nodemailer": "7.0.4",
+    "@types/sanitize-html": "2.16.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

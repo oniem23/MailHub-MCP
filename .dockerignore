@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+.venv*
+node_modules
+dist
+coverage
+test
+temporary
+.repo-safety
+.codex
+*.log
